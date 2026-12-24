@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anthony A. Morris – AI Engineer &amp; Software Architect</title>
 <meta name="claude:search" content="Personal portfolio site for Anthony A. Morris, an AI engineer and senior Java/Spring architect with 15+ years of experience. It shows an interactive production RAG pipeline, an employer timeline (Wells Fargo, Charter, Cigna, Vanguard), skills by area and contact details. Similar to a developer resume website or consultant landing page.">
+<script>
+(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
 <style>
 :root{--bg:#F5F7FA;--card:#fff;--ink:#14213A;--muted:#55607A;--line:#D5DCE8;--accent:#2559A8;--hi:#B86E00;--hi-bg:#FFF1D6;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -28,6 +31,11 @@ h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.5px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-block;padding:11px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
 button.btn{background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer}.btn.main{background:var(--accent);color:var(--bg)}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:inline}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle .icon-moon{display:none}:root:not([data-theme="light"]) .theme-toggle .icon-sun{display:inline}}
 .pipe{display:flex;flex-wrap:wrap;gap:0;margin-bottom:14px}
 .stage{flex:1 1 140px;position:relative;padding:14px 12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:600 15px/1.3 inherit;font-family:inherit;text-align:left;cursor:pointer}
 .stage small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
@@ -65,7 +73,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 28px}
 <h1>Anthony A. Morris</h1>
 <p class="role">AI Engineer &amp; Software Architect · Java, Spring AI, Python</p>
 <p class="pitch">I take generative AI from prototype to production in banks, insurers and health companies, where answers have to be grounded, secure and auditable. Fifteen years of enterprise Java behind every RAG pipeline I ship.</p>
-<div class="btns"><a class="btn main" href="mailto:tone_morris@hotmail.com?subject=AI%20project%20inquiry">Email me</a><a class="btn" href="#pipeline">See how I build RAG</a><a class="btn" href="https://outlook.live.com/mail/0/deeplink/compose?to=tone_morris@hotmail.com&subject=AI%20project%20inquiry" target="_blank" rel="noopener">Open in Outlook.com</a></div><p style="margin:12px 0 0;color:var(--muted);font-size:15px">Or email directly: <a href="mailto:tone_morris@hotmail.com?subject=AI%20project%20inquiry" style="color:var(--accent)">tone_morris@hotmail.com</a></p>
+<div class="btns"><a class="btn main" href="mailto:tone_morris@hotmail.com?subject=AI%20project%20inquiry">Email me</a><a class="btn" href="#pipeline">See how I build RAG</a><a class="btn" href="https://outlook.live.com/mail/0/deeplink/compose?to=tone_morris@hotmail.com&subject=AI%20project%20inquiry" target="_blank" rel="noopener">Open in Outlook.com</a><button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><span class="theme-label">Dark mode</span></button></div><p style="margin:12px 0 0;color:var(--muted);font-size:15px">Or email directly: <a href="mailto:tone_morris@hotmail.com?subject=AI%20project%20inquiry" style="color:var(--accent)">tone_morris@hotmail.com</a></p>
 </div>
 </header>
 
@@ -149,6 +157,21 @@ S.forEach(function(d,i){
  tabs.appendChild(b);
 });
 pick(0);
+var root=document.documentElement,media=window.matchMedia("(prefers-color-scheme:dark)"),
+    toggle=document.getElementById("theme-toggle"),label=toggle.querySelector(".theme-label");
+function activeTheme(){return root.getAttribute("data-theme")||(media.matches?"dark":"light")}
+function syncToggle(){var dark=activeTheme()==="dark";
+ label.textContent=dark?"Light mode":"Dark mode";
+ toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+}
+toggle.onclick=function(){
+ var next=activeTheme()==="dark"?"light":"dark";
+ root.setAttribute("data-theme",next);
+ try{localStorage.setItem("theme",next)}catch(e){}
+ syncToggle();
+};
+if(media.addEventListener){media.addEventListener("change",syncToggle)}
+syncToggle();
 </script>
 </body>
 </html>
