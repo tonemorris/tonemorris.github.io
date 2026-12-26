@@ -54,6 +54,9 @@ button.btn{background:none;color:var(--accent);font:inherit;font-weight:600;curs
 .project-top h3{font-size:20px}
 .project .badge{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--hi);background:var(--hi-bg);padding:3px 10px;border-radius:999px}
 .project p{margin:0 0 12px;max-width:78ch}
+.project h4{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;margin:14px 0 6px}
+.project ul.bullets{margin:0 0 12px;padding-left:22px;max-width:78ch}
+.project ul.bullets li{margin-bottom:5px}
 .project code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--hi-bg);padding:1px 5px;border-radius:4px}
 .project .links{display:flex;flex-wrap:wrap;gap:16px;font-size:15px;font-weight:600;margin:0 0 12px}
 .contact{background:var(--ink);color:var(--bg);border-radius:12px;padding:34px 30px;margin:56px 0 32px}
@@ -123,7 +126,23 @@ footer{color:var(--muted);font-size:14px;padding:0 0 28px}
 <p class="lede">Proofs of concept exploring AI engineering techniques outside of client work.</p>
 <article class="project">
 <div class="project-top"><h3>AskMorris AI — Is a Hybrid RAG AI Assistant</h3><span class="badge">POC</span></div>
-<p>A local end-to-end RAG proof of concept built with Spring AI and LangChain4j. Ingests text, PDF and Excel documents into PostgreSQL <code>pgvector</code> with idempotent chunking and source metadata, retrieves with Spring AI's <code>VectorStore</code> and <code>ChatClient</code>, and falls back to a LangChain4j web-research pipeline (search, automatic page fetch, context injection) when local documents don't match. A React chat UI adds model selection for local Ollama models, file uploads, request cancellation, source excerpts and document downloads.</p>
+<p>AskMorris AI is a full-stack retrieval-augmented generation (RAG) assistant. It answers questions from your own documents, shows the sources it used, and runs its language models locally through Ollama. When no document matches, it can research the web instead.</p>
+<h4>Key features</h4>
+<ul class="bullets">
+<li>Semantic search over text, PDF, Word and Excel files using embeddings and PostgreSQL with pgvector.</li>
+<li>Source excerpts and links with retrieved answers, and a clear label when an answer comes only from the model's own knowledge.</li>
+<li>Web research that finds and reads pages automatically when local documents have no answer.</li>
+<li>File upload from the chat, file downloads and CSV export.</li>
+<li>A choice of installed Ollama models, and a Stop button that cancels work on the server.</li>
+<li>A React interface with session history and light and dark modes.</li>
+</ul>
+<h4>Engineering highlights</h4>
+<ul class="bullets">
+<li>The web page fetcher blocks private and local addresses to guard against server-side request forgery.</li>
+<li>Predictable chunk IDs prevent duplicate documents when the app restarts.</li>
+<li>Automated tests run without a live model or database.</li>
+</ul>
+<p>Built with Java 17, Spring Boot, Spring AI, LangChain4j, Ollama, pgvector and React.</p>
 <div class="links"><a href="https://github.com/tonemorris/spring-ai-rag-demo" target="_blank" rel="noopener">View on GitHub</a><a href="https://github.com/tonemorris/spring-ai-rag-demo#readme" target="_blank" rel="noopener">README &amp; setup</a></div>
 <ul class="chips"><li>Java 17</li><li>Spring Boot</li><li>Spring AI</li><li>LangChain4j</li><li>PostgreSQL / pgvector</li><li>Ollama</li><li>React</li><li>Docker</li></ul>
 </article>
