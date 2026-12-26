@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anthony A. Morris – AI Engineer &amp; Software Architect</title>
-<meta name="claude:search" content="Personal portfolio site for Anthony A. Morris, an AI engineer and senior Java/Spring architect with 15+ years of experience. It shows an interactive production RAG pipeline, an employer timeline (Wells Fargo, Charter, Cigna, Vanguard), skills by area, a hands-on Spring AI RAG learning project, and contact details. Similar to a developer resume website or consultant landing page.">
+<meta name="claude:search" content="Personal portfolio site for Anthony A. Morris, an AI engineer and senior Java/Spring architect with 15+ years of experience. It shows an interactive production RAG pipeline, an employer timeline (Wells Fargo, Charter, Cigna, Vanguard), skills by area, a Spring AI RAG proof-of-concept project, and contact details. Similar to a developer resume website or consultant landing page.">
 <style>
 :root{--bg:#F5F7FA;--card:#fff;--ink:#14213A;--muted:#55607A;--line:#D5DCE8;--accent:#2559A8;--hi:#B86E00;--hi-bg:#FFF1D6;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -120,10 +120,10 @@ footer{color:var(--muted);font-size:14px;padding:0 0 28px}
 
 <section id="projects">
 <h2>Projects</h2>
-<p class="lede">Hands-on builds to explore and sharpen AI engineering techniques outside of client work.</p>
+<p class="lede">Proofs of concept exploring AI engineering techniques outside of client work.</p>
 <article class="project">
-<div class="project-top"><h3>AskMorris — Hybrid RAG Demo</h3><span class="badge">Learning project</span></div>
-<p>A local end-to-end RAG application built to learn retrieval-augmented generation with Spring AI and LangChain4j. Ingests text, PDF and Excel documents into PostgreSQL <code>pgvector</code> with idempotent chunking and source metadata, retrieves with Spring AI's <code>VectorStore</code> and <code>ChatClient</code>, and falls back to a LangChain4j web-research pipeline (search, automatic page fetch, context injection) when local documents don't match. A React chat UI adds model selection for local Ollama models, file uploads, request cancellation, source excerpts and document downloads.</p>
+<div class="project-top"><h3>AskMorris AI — Hybrid RAG Assistant</h3><span class="badge">POC</span></div>
+<p>A local end-to-end RAG proof of concept built with Spring AI and LangChain4j. Ingests text, PDF and Excel documents into PostgreSQL <code>pgvector</code> with idempotent chunking and source metadata, retrieves with Spring AI's <code>VectorStore</code> and <code>ChatClient</code>, and falls back to a LangChain4j web-research pipeline (search, automatic page fetch, context injection) when local documents don't match. A React chat UI adds model selection for local Ollama models, file uploads, request cancellation, source excerpts and document downloads.</p>
 <div class="links"><a href="https://github.com/tonemorris/spring-ai-rag-demo" target="_blank" rel="noopener">View on GitHub</a><a href="https://github.com/tonemorris/spring-ai-rag-demo#readme" target="_blank" rel="noopener">README &amp; setup</a></div>
 <ul class="chips"><li>Java 17</li><li>Spring Boot</li><li>Spring AI</li><li>LangChain4j</li><li>PostgreSQL / pgvector</li><li>Ollama</li><li>React</li><li>Docker</li></ul>
 </article>
